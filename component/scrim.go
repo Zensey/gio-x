@@ -14,6 +14,7 @@ import (
 type Scrim struct {
 	// FinalAlpha is the final opacity of the scrim on a scale from 0 to 255.
 	FinalAlpha uint8
+	Color *color.NRGBA // override
 	widget.Clickable
 }
 
@@ -30,7 +31,11 @@ func (s *Scrim) Layout(gtx layout.Context, th *material.Theme, anim *VisibilityA
 			revealed := anim.Revealed(gtx)
 			currentAlpha = uint8(float32(s.FinalAlpha) * revealed)
 		}
+
 		color := th.Fg
+		if s.Color != nil {
+			color = *s.Color
+		}
 		color.A = currentAlpha
 		fill := WithAlpha(color, currentAlpha)
 		paintRect(gtx, gtx.Constraints.Max, fill)

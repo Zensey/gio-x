@@ -8,6 +8,10 @@ import (
 	"gioui.org/widget/material"
 )
 
+type Cancellable interface {
+	Cancel()
+}
+
 // ModalLayer is a widget drawn on top of the normal UI that can be populated
 // by other material components with dismissble modal dialogs. For instance,
 // the App Bar can render its overflow menu within the modal layer, and the
@@ -25,7 +29,7 @@ func NewModal() *ModalLayer {
 	m := ModalLayer{}
 	m.VisibilityAnimation.State = Invisible
 	m.VisibilityAnimation.Duration = defaultModalAnimationDuration
-	m.Scrim.FinalAlpha = 82 //default
+	m.Scrim.FinalAlpha = 10 //default
 	return &m
 }
 
